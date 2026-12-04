@@ -1,6 +1,6 @@
-# PirateSkin
+# Offline Skin
 
-PirateSkin is a client-side Fabric mod for Minecraft Java Edition. Look up a skin by username, preview it on your character, or apply it to your Minecraft account.
+Offline Skin is a client-side Fabric mod for Minecraft Java Edition. Look up a skin by username, preview it on your character, or apply it to your Minecraft account.
 
 ## Supported versions
 
@@ -8,13 +8,13 @@ PirateSkin is a client-side Fabric mod for Minecraft Java Edition. Look up a ski
 - Minecraft 26.1, 26.1.1, 26.1.2, 26.2, and 26.3.
 - Minecraft 26.4-rc-1 has a separate release candidate build.
 
-Download the JAR for your version from [GitHub Releases](https://github.com/wafuv/PirateSkin/releases/latest).
+Download the JAR for your version from [GitHub Releases](https://github.com/wafuv/offline-skin/releases/latest).
 
 ## Installation
 
 1. Install [Fabric Loader](https://fabricmc.net/use/installer/) 0.20.1 or newer for your Minecraft version.
-2. Put the matching PirateSkin JAR and [Fabric API](https://modrinth.com/mod/fabric-api) in your `mods` folder. Replace any older PirateSkin JAR.
-3. Launch Minecraft with Fabric and join a world. PirateSkin will look up the skin for your in-game username.
+2. Put the matching Offline Skin JAR and [Fabric API](https://modrinth.com/mod/fabric-api) in your `mods` folder. Remove any older Offline Skin or PirateSkin JAR before installing.
+3. Launch Minecraft with Fabric and join a world. Offline Skin will look up the skin for your in-game username.
 
 Minecraft 1.21.x requires Java 21 or newer. Minecraft 26.x requires Java 25 or newer.
 
@@ -22,15 +22,17 @@ Minecraft 1.21.x requires Java 21 or newer. Minecraft 26.x requires Java 25 or n
 
 | Command | What it does |
 | --- | --- |
-| `/pirateskin set <username>` | Previews a skin in your client and saves the username. |
-| `/pirateskin publish <username>` | Applies the skin to your Minecraft account. Restart the game and rejoin the server to see the update. |
-| `/pirateskin reset` | Switches back to looking up your own username. |
+| `/offlineskin set <username>` | Previews a skin in your client and saves the username. |
+| `/offlineskin publish <username>` | Applies the skin to your Minecraft account. Restart the game and rejoin the server to see the update. |
+| `/offlineskin reset` | Switches back to looking up your own username. |
 
-For example, run `/pirateskin publish Notch` while signed in to your Minecraft Java account. Other players can see your new skin on servers that use Minecraft profile skins. Press `F5` to see your character in third person.
+For example, run `/offlineskin publish Notch` while signed in to your Minecraft Java account. Other players can see your new skin on servers that use Minecraft profile skins. Press `F5` to see your character in third person.
+
+The original `/pirateskin` command is also available as an alias.
 
 ## Languages
 
-PirateSkin follows your Minecraft language setting. It includes English (US and UK), Russian, Ukrainian, German, French, Spanish (Spain and Mexico), Polish, and Brazilian Portuguese. Other language settings fall back to English.
+Offline Skin follows your Minecraft language setting. It includes English (US and UK), Russian, Ukrainian, German, French, Spanish (Spain and Mexico), Polish, and Brazilian Portuguese. Other language settings fall back to English.
 
 ## Build from source
 

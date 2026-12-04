@@ -31,7 +31,7 @@ def javaVersion = obfuscated ? 21 : 25
 def loaderVersion = '0.20.1'
 apply plugin: obfuscated ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
 
-version = "1.1.1+${minecraftVersion}"
+version = "1.1.2+${minecraftVersion}"
 
 repositories {
     mavenCentral()

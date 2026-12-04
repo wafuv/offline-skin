@@ -1,9 +1,9 @@
 {
-  "pirateskin.help": "Użyj /pirateskin set <nazwa>, aby obejrzeć skórkę, publish <nazwa>, aby zmienić skórkę profilu, lub reset, aby użyć własnej nazwy.",
+  "pirateskin.help": "Użyj /offlineskin set <nazwa>, aby obejrzeć skórkę, publish <nazwa>, aby zmienić skórkę profilu, lub reset, aby użyć własnej nazwy.",
   "pirateskin.status.lookup": "Wyszukiwanie skórki gracza %s…",
   "pirateskin.status.publishing": "Ustawianie skórki gracza %s na twoim profilu Minecraft…",
   "pirateskin.status.published": "Zaktualizowano skórkę profilu. Uruchom Minecrafta ponownie i dołącz do serwera.",
-  "pirateskin.status.reset": "PirateSkin używa teraz twojej nazwy gracza.",
+  "pirateskin.status.reset": "Offline Skin używa teraz twojej nazwy gracza.",
   "pirateskin.status.applied": "Zastosowano skórkę gracza %s.",
   "pirateskin.error.busy": "Poczekaj na zakończenie bieżącej zmiany skórki.",
   "pirateskin.error.sign_in": "Zaloguj się na konto Minecraft Java w programie uruchamiającym i uruchom grę ponownie.",

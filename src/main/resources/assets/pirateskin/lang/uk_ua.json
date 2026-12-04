@@ -1,9 +1,9 @@
 {
-  "pirateskin.help": "Використовуйте /pirateskin set <нік> для примірки скіна, publish <нік> для зміни скіна профілю або reset для пошуку за власним ніком.",
+  "pirateskin.help": "Використовуйте /offlineskin set <нік> для примірки скіна, publish <нік> для зміни скіна профілю або reset для пошуку за власним ніком.",
   "pirateskin.status.lookup": "Шукаю скін гравця %s…",
   "pirateskin.status.publishing": "Встановлюю скін гравця %s у ваш профіль Minecraft…",
   "pirateskin.status.published": "Скін профілю оновлено. Перезапустіть Minecraft і знову під’єднайтеся до сервера.",
-  "pirateskin.status.reset": "Тепер PirateSkin використовує ваш ігровий нік.",
+  "pirateskin.status.reset": "Тепер Offline Skin використовує ваш ігровий нік.",
   "pirateskin.status.applied": "Застосовано скін гравця %s.",
   "pirateskin.error.busy": "Дочекайтеся завершення поточної зміни скіна.",
   "pirateskin.error.sign_in": "Увійдіть до свого облікового запису Minecraft Java в лаунчері та перезапустіть гру.",

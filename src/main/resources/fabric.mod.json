@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "pirateskin",
   "version": "${version}",
-  "name": "PirateSkin",
+  "name": "Offline Skin",
   "description": "Find Minecraft Java skins by username, preview them, and apply them to your profile.",
   "environment": "client",
   "entrypoints": {

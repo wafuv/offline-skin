@@ -1,9 +1,9 @@
 {
-  "pirateskin.help": "Use /pirateskin set <usuário> para experimentar uma skin, publish <usuário> para atualizar seu perfil ou reset para usar seu próprio nome.",
+  "pirateskin.help": "Use /offlineskin set <usuário> para experimentar uma skin, publish <usuário> para atualizar seu perfil ou reset para usar seu próprio nome.",
   "pirateskin.status.lookup": "Buscando a skin de %s…",
   "pirateskin.status.publishing": "Aplicando a skin de %s ao seu perfil do Minecraft…",
   "pirateskin.status.published": "Skin do perfil atualizada. Reinicie o Minecraft e entre novamente no servidor.",
-  "pirateskin.status.reset": "O PirateSkin agora usa seu nome de usuário.",
+  "pirateskin.status.reset": "O Offline Skin agora usa seu nome de usuário.",
   "pirateskin.status.applied": "A skin de %s foi aplicada.",
   "pirateskin.error.busy": "Aguarde a conclusão da alteração de skin em andamento.",
   "pirateskin.error.sign_in": "Entre na sua conta do Minecraft Java no inicializador e reinicie o jogo.",

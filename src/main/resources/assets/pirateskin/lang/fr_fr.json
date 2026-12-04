@@ -1,9 +1,9 @@
 {
-  "pirateskin.help": "Utilisez /pirateskin set <pseudo> pour essayer une apparence, publish <pseudo> pour modifier votre profil ou reset pour utiliser votre propre pseudo.",
+  "pirateskin.help": "Utilisez /offlineskin set <pseudo> pour essayer une apparence, publish <pseudo> pour modifier votre profil ou reset pour utiliser votre propre pseudo.",
   "pirateskin.status.lookup": "Recherche de l’apparence de %s…",
   "pirateskin.status.publishing": "Application de l’apparence de %s à votre profil Minecraft…",
   "pirateskin.status.published": "Apparence du profil mise à jour. Redémarrez Minecraft et rejoignez le serveur.",
-  "pirateskin.status.reset": "PirateSkin utilise désormais votre propre pseudo.",
+  "pirateskin.status.reset": "Offline Skin utilise désormais votre propre pseudo.",
   "pirateskin.status.applied": "L’apparence de %s a été appliquée.",
   "pirateskin.error.busy": "Attendez la fin de la modification en cours.",
   "pirateskin.error.sign_in": "Connectez-vous à votre compte Minecraft Java dans le lanceur et redémarrez le jeu.",

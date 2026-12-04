@@ -22,7 +22,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 
 public final class PirateSkinClient implements ClientModInitializer {
-    private static final Logger LOGGER = LoggerFactory.getLogger("PirateSkin");
+    private static final Logger LOGGER = LoggerFactory.getLogger("Offline Skin");
     private static final Pattern USERNAME = Pattern.compile("[A-Za-z0-9_]{1,16}");
     private static final Path CONFIG = FabricLoader.getInstance().getConfigDir().resolve("pirateskin.txt");
 
@@ -40,8 +40,8 @@ public final class PirateSkinClient implements ClientModInitializer {
             activeSkin = null;
         });
 
-        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
-            LiteralArgumentBuilder.<FabricClientCommandSource>literal("pirateskin")
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
+            var command = dispatcher.register(LiteralArgumentBuilder.<FabricClientCommandSource>literal("offlineskin")
                 .executes(context -> {
                     context.getSource().sendFeedback(message("help"));
                     return 1;
@@ -52,8 +52,11 @@ public final class PirateSkinClient implements ClientModInitializer {
                 .then(LiteralArgumentBuilder.<FabricClientCommandSource>literal("publish")
                     .then(RequiredArgumentBuilder.<FabricClientCommandSource, String>argument("nickname", StringArgumentType.word())
                         .executes(context -> publish(context.getSource(), StringArgumentType.getString(context, "nickname")))))
-                .then(LiteralArgumentBuilder.<FabricClientCommandSource>literal("reset").executes(context -> reset(context.getSource())))
-        ));
+                .then(LiteralArgumentBuilder.<FabricClientCommandSource>literal("reset").executes(context -> reset(context.getSource()))));
+            dispatcher.register(LiteralArgumentBuilder.<FabricClientCommandSource>literal("pirateskin")
+                .executes(command.getCommand())
+                .redirect(command));
+        });
     }
 
     public static SkinPreview activeSkin() {
@@ -124,7 +127,7 @@ public final class PirateSkinClient implements ClientModInitializer {
         try {
             Files.deleteIfExists(CONFIG);
         } catch (IOException exception) {
-            LOGGER.warn("Could not clear PirateSkin selection", exception);
+            LOGGER.warn("Could not clear Offline Skin selection", exception);
             source.sendError(message("error.reset"));
             return 0;
         }
@@ -161,7 +164,7 @@ public final class PirateSkinClient implements ClientModInitializer {
                         Files.createDirectories(CONFIG.getParent());
                         Files.writeString(CONFIG, name + "\n");
                     } catch (IOException exception) {
-                        LOGGER.warn("Could not save PirateSkin selection", exception);
+                        LOGGER.warn("Could not save Offline Skin selection", exception);
                         source.sendError(message("error.save"));
                     }
                 }
@@ -182,7 +185,7 @@ public final class PirateSkinClient implements ClientModInitializer {
     }
 
     private static Component message(String key, Object... arguments) {
-        return Component.literal("PirateSkin: ").append(Component.translatable("pirateskin." + key, arguments));
+        return Component.literal("[Offline Skin] ").append(Component.translatable("pirateskin." + key, arguments));
     }
 
     private static String readSelection() {
@@ -194,7 +197,7 @@ public final class PirateSkinClient implements ClientModInitializer {
                 }
             }
         } catch (IOException exception) {
-            LOGGER.warn("Could not read PirateSkin selection", exception);
+            LOGGER.warn("Could not read Offline Skin selection", exception);
         }
         return null;
     }
