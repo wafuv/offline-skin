@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_${java}",
+  "package": "dev.pirateskin.mixin",
+  "client": ["LocalPlayerSkinMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

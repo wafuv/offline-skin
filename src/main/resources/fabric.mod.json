@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "pirateskin",
+  "version": "${version}",
+  "name": "PirateSkin",
+  "description": "Find Minecraft Java skins by username, preview them, and apply them to your profile.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.pirateskin.PirateSkinClient"]
+  },
+  "mixins": ["pirateskin.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "minecraft": "${minecraft}",
+    "java": ">=${java}",
+    "fabric-api": "*"
+  }
+}

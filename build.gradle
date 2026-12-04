@@ -1,0 +1,70 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.17.21' apply false
+    id 'net.fabricmc.fabric-loom-remap' version '1.17.21' apply false
+}
+
+def minecraftVersion = providers.gradleProperty('minecraftVersion').getOrElse('26.3')
+def fabricApiVersions = [
+    '1.21.4': '0.119.4+1.21.4',
+    '1.21.5': '0.128.2+1.21.5',
+    '1.21.6': '0.128.2+1.21.6',
+    '1.21.7': '0.129.0+1.21.7',
+    '1.21.8': '0.136.1+1.21.8',
+    '1.21.9': '0.134.1+1.21.9',
+    '1.21.10': '0.138.4+1.21.10',
+    '1.21.11': '0.141.7+1.21.11',
+    '26.1': '0.145.1+26.1',
+    '26.1.1': '0.145.4+26.1.1',
+    '26.1.2': '0.155.4+26.1.2',
+    '26.2': '0.161.1+26.2',
+    '26.3': '0.169.0+26.3',
+    '26.4-rc-1': '0.169.0+26.4'
+]
+def fabricApiVersion = fabricApiVersions[minecraftVersion]
+if (fabricApiVersion == null) {
+    throw new GradleException("Unsupported Minecraft version: ${minecraftVersion}")
+}
+
+def obfuscated = minecraftVersion.startsWith('1.21.')
+def legacySkin = obfuscated && minecraftVersion.tokenize('.').last().toInteger() < 9
+def javaVersion = obfuscated ? 21 : 25
+def loaderVersion = '0.20.1'
+apply plugin: obfuscated ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
+
+version = "1.1.0+${minecraftVersion}"
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraftVersion}"
+    if (obfuscated) {
+        mappings loom.officialMojangMappings()
+        modImplementation "net.fabricmc:fabric-loader:${loaderVersion}"
+        modImplementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}"
+    } else {
+        implementation "net.fabricmc:fabric-loader:${loaderVersion}"
+        implementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}"
+    }
+}
+
+sourceSets.main.java.srcDir(legacySkin ? 'src/legacy/java' : 'src/modern/java')
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = javaVersion
+}
+
+processResources {
+    def metadata = [version: project.version, minecraft: minecraftVersion, loader: loaderVersion, java: javaVersion]
+    inputs.properties(metadata)
+    filesMatching(['fabric.mod.json', 'pirateskin.mixins.json']) {
+        expand(metadata)
+    }
+}
