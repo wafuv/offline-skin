@@ -1,0 +1,21 @@
+{
+  "pirateskin.help": "Nutze /pirateskin set <Benutzername> für die Vorschau, publish <Benutzername> zum Ändern deines Profil-Skins oder reset für deinen eigenen Benutzernamen.",
+  "pirateskin.status.lookup": "Skin für %s wird gesucht...",
+  "pirateskin.status.publishing": "Der Skin von %s wird auf dein Minecraft-Profil angewendet...",
+  "pirateskin.status.published": "Profil-Skin aktualisiert. Starte Minecraft neu und verbinde dich erneut mit dem Server.",
+  "pirateskin.status.reset": "PirateSkin verwendet jetzt deinen eigenen Benutzernamen.",
+  "pirateskin.status.applied": "Der Skin von %s wurde angewendet.",
+  "pirateskin.error.busy": "Warte, bis die aktuelle Skin-Änderung abgeschlossen ist.",
+  "pirateskin.error.sign_in": "Melde dich im Launcher mit deinem Minecraft-Java-Konto an und starte das Spiel neu.",
+  "pirateskin.error.invalid_name": "Verwende im Benutzernamen bis zu 16 Buchstaben (A–Z), Ziffern oder Unterstriche.",
+  "pirateskin.error.reset": "Die Skin-Auswahl konnte nicht zurückgesetzt werden.",
+  "pirateskin.error.texture_load": "Minecraft konnte die Skin-Textur nicht laden.",
+  "pirateskin.error.save": "Der Benutzername konnte nicht für die nächste Sitzung gespeichert werden.",
+  "pirateskin.error.request": "Die Anfrage an Minecraft konnte nicht abgeschlossen werden.",
+  "pirateskin.error.download_http": "Minecraft hat die Skin-Datei nicht zurückgegeben (HTTP %s).",
+  "pirateskin.error.upload_http": "Minecraft hat das Hochladen des Skins abgelehnt (HTTP %s).",
+  "pirateskin.error.profile_not_found": "Für diesen Benutzernamen wurde kein Minecraft-Profil gefunden.",
+  "pirateskin.error.service_http": "Der Minecraft-Dienst hat HTTP %s zurückgegeben.",
+  "pirateskin.error.texture_url": "Das Profil hat eine unbekannte Skin-URL zurückgegeben.",
+  "pirateskin.error.no_custom_skin": "Dieses Profil hat keinen eigenen Skin."
+}

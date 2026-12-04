@@ -1,0 +1,21 @@
+{
+  "pirateskin.help": "Використовуйте /pirateskin set <нік> для примірки скіна, publish <нік> для зміни скіна профілю або reset для пошуку за власним ніком.",
+  "pirateskin.status.lookup": "Шукаю скін гравця %s…",
+  "pirateskin.status.publishing": "Встановлюю скін гравця %s у ваш профіль Minecraft…",
+  "pirateskin.status.published": "Скін профілю оновлено. Перезапустіть Minecraft і знову під’єднайтеся до сервера.",
+  "pirateskin.status.reset": "Тепер PirateSkin використовує ваш ігровий нік.",
+  "pirateskin.status.applied": "Застосовано скін гравця %s.",
+  "pirateskin.error.busy": "Дочекайтеся завершення поточної зміни скіна.",
+  "pirateskin.error.sign_in": "Увійдіть до свого облікового запису Minecraft Java в лаунчері та перезапустіть гру.",
+  "pirateskin.error.invalid_name": "Нік може містити до 16 латинських літер, цифр і знаків підкреслення.",
+  "pirateskin.error.reset": "Не вдалося скинути вибір скіна.",
+  "pirateskin.error.texture_load": "Minecraft не зміг завантажити текстуру скіна.",
+  "pirateskin.error.save": "Не вдалося зберегти нік для наступного запуску.",
+  "pirateskin.error.request": "Не вдалося виконати запит до Minecraft.",
+  "pirateskin.error.download_http": "Minecraft не повернув файл скіна (HTTP %s).",
+  "pirateskin.error.upload_http": "Minecraft відхилив завантаження скіна (HTTP %s).",
+  "pirateskin.error.profile_not_found": "Профілю Minecraft із таким ніком не знайдено.",
+  "pirateskin.error.service_http": "Служба Minecraft повернула HTTP %s.",
+  "pirateskin.error.texture_url": "Профіль повернув невідому адресу скіна.",
+  "pirateskin.error.no_custom_skin": "Цей профіль не має власного скіна."
+}

@@ -43,7 +43,7 @@ public final class PirateSkinClient implements ClientModInitializer {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
             LiteralArgumentBuilder.<FabricClientCommandSource>literal("pirateskin")
                 .executes(context -> {
-                    context.getSource().sendFeedback(Component.literal("PirateSkin: set <ник> — примерить, publish <ник> — сменить скин аккаунта, reset — вернуть поиск по своему нику."));
+                    context.getSource().sendFeedback(message("help"));
                     return 1;
                 })
                 .then(LiteralArgumentBuilder.<FabricClientCommandSource>literal("set")
@@ -71,7 +71,7 @@ public final class PirateSkinClient implements ClientModInitializer {
         if (!validateName(source, name)) {
             return 0;
         }
-        source.sendFeedback(Component.literal("PirateSkin: ищу скин игрока " + name + "…"));
+        source.sendFeedback(message("status.lookup", name));
         load(source.getClient(), name, source, MinecraftSkins.find(name));
         return 1;
     }
@@ -81,20 +81,20 @@ public final class PirateSkinClient implements ClientModInitializer {
             return 0;
         }
         if (publishing) {
-            source.sendError(Component.literal("PirateSkin: дождитесь завершения текущей смены скина."));
+            source.sendError(message("error.busy"));
             return 0;
         }
         Minecraft client = source.getClient();
         String token = client.getUser().getAccessToken();
         if (token == null || token.isBlank() || "0".equals(token)) {
-            source.sendError(Component.literal("PirateSkin: войдите в аккаунт Minecraft Java в лаунчере и перезапустите игру."));
+            source.sendError(message("error.sign_in"));
             return 0;
         }
 
         publishing = true;
         long originalRequest = request;
         var connection = client.getConnection();
-        source.sendFeedback(Component.literal("PirateSkin: устанавливаю скин игрока " + name + " в ваш профиль Minecraft…"));
+        source.sendFeedback(message("status.publishing", name));
         MinecraftSkins.find(name).thenCompose(skin -> MinecraftSkins.publish(skin, token).thenApply(unused -> skin))
             .whenCompleteAsync((skin, error) -> {
                 publishing = false;
@@ -103,7 +103,7 @@ public final class PirateSkinClient implements ClientModInitializer {
                     return;
                 }
                 if (connection == client.getConnection()) {
-                    source.sendFeedback(Component.literal("PirateSkin: скин профиля обновлён. Перезапустите игру и снова войдите на сервер."));
+                    source.sendFeedback(message("status.published"));
                     if (originalRequest == request) {
                         load(client, name, source, CompletableFuture.completedFuture(skin));
                     }
@@ -116,7 +116,7 @@ public final class PirateSkinClient implements ClientModInitializer {
         if (USERNAME.matcher(name).matches()) {
             return true;
         }
-        source.sendError(Component.literal("PirateSkin: в нике допустимы латинские буквы, цифры и подчёркивания (до 16 символов)."));
+        source.sendError(message("error.invalid_name"));
         return false;
     }
 
@@ -125,14 +125,14 @@ public final class PirateSkinClient implements ClientModInitializer {
             Files.deleteIfExists(CONFIG);
         } catch (IOException exception) {
             LOGGER.warn("Could not clear PirateSkin selection", exception);
-            source.sendError(Component.literal("PirateSkin: не удалось сбросить настройку."));
+            source.sendError(message("error.reset"));
             return 0;
         }
         request++;
         selectedName = null;
         activeSkin = null;
         loadConfiguredSkin(source.getClient());
-        source.sendFeedback(Component.literal("PirateSkin: восстановлен поиск скина по вашему нику."));
+        source.sendFeedback(message("status.reset"));
         return 1;
     }
 
@@ -150,19 +150,19 @@ public final class PirateSkinClient implements ClientModInitializer {
                     return;
                 }
                 if (skin.isEmpty()) {
-                    reportFailure(source, name, new MinecraftSkins.SkinException("Игра не смогла загрузить текстуру скина."));
+                    reportFailure(source, name, new MinecraftSkins.SkinException("error.texture_load"));
                     return;
                 }
                 activeSkin = skin.get();
                 if (source != null) {
                     selectedName = name;
-                    source.sendFeedback(Component.literal("PirateSkin: применён скин игрока " + name + "."));
+                    source.sendFeedback(message("status.applied", name));
                     try {
                         Files.createDirectories(CONFIG.getParent());
                         Files.writeString(CONFIG, name + "\n");
                     } catch (IOException exception) {
                         LOGGER.warn("Could not save PirateSkin selection", exception);
-                        source.sendError(Component.literal("PirateSkin: не удалось сохранить ник для следующего запуска."));
+                        source.sendError(message("error.save"));
                     }
                 }
             }, client);
@@ -174,9 +174,15 @@ public final class PirateSkinClient implements ClientModInitializer {
             LOGGER.warn("Minecraft skin request failed for {} ({})", name, cause.getClass().getSimpleName());
         }
         if (source != null) {
-            String message = cause instanceof MinecraftSkins.SkinException ? cause.getMessage() : "Не удалось выполнить запрос к Minecraft.";
-            source.sendError(Component.literal("PirateSkin: " + message));
+            Component feedback = cause instanceof MinecraftSkins.SkinException skinError
+                ? message(skinError.translationKey(), skinError.arguments())
+                : message("error.request");
+            source.sendError(feedback);
         }
+    }
+
+    private static Component message(String key, Object... arguments) {
+        return Component.literal("PirateSkin: ").append(Component.translatable("pirateskin." + key, arguments));
     }
 
     private static String readSelection() {

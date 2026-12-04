@@ -39,7 +39,7 @@ final class MinecraftSkins {
         HttpRequest download = request(skin.url()).GET().build();
         return HTTP.sendAsync(download, HttpResponse.BodyHandlers.ofByteArray()).thenCompose(response -> {
             if (response.statusCode() != 200) {
-                throw new SkinException("Minecraft не отдал файл скина (HTTP " + response.statusCode() + ").");
+                throw new SkinException("error.download_http", response.statusCode());
             }
             String boundary = UUID.randomUUID().toString();
             String header = "--" + boundary + "\r\nContent-Disposition: form-data; name=\"variant\"\r\n\r\n"
@@ -59,10 +59,10 @@ final class MinecraftSkins {
             return HTTP.sendAsync(upload, HttpResponse.BodyHandlers.discarding()).thenAccept(result -> {
                 int status = result.statusCode();
                 if (status == 401 || status == 403) {
-                    throw new SkinException("Войдите в аккаунт Minecraft Java в лаунчере и перезапустите игру.");
+                    throw new SkinException("error.sign_in");
                 }
                 if (status < 200 || status >= 300) {
-                    throw new SkinException("Minecraft отклонил загрузку скина (HTTP " + status + ").");
+                    throw new SkinException("error.upload_http", status);
                 }
             });
         });
@@ -73,10 +73,10 @@ final class MinecraftSkins {
             .thenApply(response -> {
                 int status = response.statusCode();
                 if (status == 404 || status == 204) {
-                    throw new SkinException("Профиль Minecraft с таким ником не найден.");
+                    throw new SkinException("error.profile_not_found");
                 }
                 if (status != 200) {
-                    throw new SkinException("Сервис Minecraft вернул HTTP " + status + ".");
+                    throw new SkinException("error.service_http", status);
                 }
                 return JsonParser.parseString(response.body()).getAsJsonObject();
             });
@@ -97,7 +97,7 @@ final class MinecraftSkins {
             }
             String url = texture.get("url").getAsString();
             if (!TEXTURE_URL.matcher(url).matches()) {
-                throw new SkinException("Профиль вернул неизвестный адрес скина.");
+                throw new SkinException("error.texture_url");
             }
             JsonObject metadata = texture.getAsJsonObject("metadata");
             String variant = metadata != null && metadata.has("model") && "slim".equals(metadata.get("model").getAsString())
@@ -105,7 +105,7 @@ final class MinecraftSkins {
             URI httpsUrl = URI.create("https" + url.substring(url.indexOf(':')));
             return new Skin(uuid, details.get("name").getAsString(), value, signature, httpsUrl, variant);
         }
-        throw new SkinException("У этого профиля нет пользовательского скина.");
+        throw new SkinException("error.no_custom_skin");
     }
 
     private static HttpRequest.Builder request(URI uri) {
@@ -116,8 +116,19 @@ final class MinecraftSkins {
     }
 
     static final class SkinException extends RuntimeException {
-        SkinException(String message) {
-            super(message);
+        private final Object[] arguments;
+
+        SkinException(String translationKey, Object... arguments) {
+            super(translationKey);
+            this.arguments = arguments;
+        }
+
+        String translationKey() {
+            return getMessage();
+        }
+
+        Object[] arguments() {
+            return arguments;
         }
     }
 }

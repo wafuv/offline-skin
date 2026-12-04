@@ -1,0 +1,21 @@
+{
+  "pirateskin.help": "Użyj /pirateskin set <nazwa>, aby obejrzeć skórkę, publish <nazwa>, aby zmienić skórkę profilu, lub reset, aby użyć własnej nazwy.",
+  "pirateskin.status.lookup": "Wyszukiwanie skórki gracza %s…",
+  "pirateskin.status.publishing": "Ustawianie skórki gracza %s na twoim profilu Minecraft…",
+  "pirateskin.status.published": "Zaktualizowano skórkę profilu. Uruchom Minecrafta ponownie i dołącz do serwera.",
+  "pirateskin.status.reset": "PirateSkin używa teraz twojej nazwy gracza.",
+  "pirateskin.status.applied": "Zastosowano skórkę gracza %s.",
+  "pirateskin.error.busy": "Poczekaj na zakończenie bieżącej zmiany skórki.",
+  "pirateskin.error.sign_in": "Zaloguj się na konto Minecraft Java w programie uruchamiającym i uruchom grę ponownie.",
+  "pirateskin.error.invalid_name": "Nazwa gracza może zawierać maksymalnie 16 liter (A–Z), cyfr lub znaków podkreślenia.",
+  "pirateskin.error.reset": "Nie udało się zresetować wyboru skórki.",
+  "pirateskin.error.texture_load": "Minecraft nie mógł wczytać tekstury skórki.",
+  "pirateskin.error.save": "Nie udało się zapisać nazwy gracza na następną sesję.",
+  "pirateskin.error.request": "Nie udało się wykonać żądania do Minecrafta.",
+  "pirateskin.error.download_http": "Minecraft nie zwrócił pliku skórki (HTTP %s).",
+  "pirateskin.error.upload_http": "Minecraft odrzucił przesyłanie skórki (HTTP %s).",
+  "pirateskin.error.profile_not_found": "Nie znaleziono profilu Minecraft o tej nazwie.",
+  "pirateskin.error.service_http": "Usługa Minecraft zwróciła kod HTTP %s.",
+  "pirateskin.error.texture_url": "Profil zwrócił nieznany adres URL skórki.",
+  "pirateskin.error.no_custom_skin": "Ten profil nie ma własnej skórki."
+}

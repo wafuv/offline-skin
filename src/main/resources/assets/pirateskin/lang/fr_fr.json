@@ -1,0 +1,21 @@
+{
+  "pirateskin.help": "Utilisez /pirateskin set <pseudo> pour essayer une apparence, publish <pseudo> pour modifier votre profil ou reset pour utiliser votre propre pseudo.",
+  "pirateskin.status.lookup": "Recherche de l’apparence de %s…",
+  "pirateskin.status.publishing": "Application de l’apparence de %s à votre profil Minecraft…",
+  "pirateskin.status.published": "Apparence du profil mise à jour. Redémarrez Minecraft et rejoignez le serveur.",
+  "pirateskin.status.reset": "PirateSkin utilise désormais votre propre pseudo.",
+  "pirateskin.status.applied": "L’apparence de %s a été appliquée.",
+  "pirateskin.error.busy": "Attendez la fin de la modification en cours.",
+  "pirateskin.error.sign_in": "Connectez-vous à votre compte Minecraft Java dans le lanceur et redémarrez le jeu.",
+  "pirateskin.error.invalid_name": "Le pseudo peut contenir jusqu’à 16 lettres (A–Z), chiffres ou tirets bas.",
+  "pirateskin.error.reset": "Impossible de réinitialiser le choix d’apparence.",
+  "pirateskin.error.texture_load": "Minecraft n’a pas pu charger la texture de l’apparence.",
+  "pirateskin.error.save": "Impossible d’enregistrer le pseudo pour la prochaine session.",
+  "pirateskin.error.request": "La requête auprès de Minecraft a échoué.",
+  "pirateskin.error.download_http": "Minecraft n’a pas fourni le fichier d’apparence (HTTP %s).",
+  "pirateskin.error.upload_http": "Minecraft a refusé l’envoi de l’apparence (HTTP %s).",
+  "pirateskin.error.profile_not_found": "Aucun profil Minecraft ne correspond à ce pseudo.",
+  "pirateskin.error.service_http": "Le service Minecraft a renvoyé le code HTTP %s.",
+  "pirateskin.error.texture_url": "Le profil a renvoyé une URL d’apparence inconnue.",
+  "pirateskin.error.no_custom_skin": "Ce profil n’a pas d’apparence personnalisée."
+}

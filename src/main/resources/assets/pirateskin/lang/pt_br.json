@@ -1,0 +1,21 @@
+{
+  "pirateskin.help": "Use /pirateskin set <usuário> para experimentar uma skin, publish <usuário> para atualizar seu perfil ou reset para usar seu próprio nome.",
+  "pirateskin.status.lookup": "Buscando a skin de %s…",
+  "pirateskin.status.publishing": "Aplicando a skin de %s ao seu perfil do Minecraft…",
+  "pirateskin.status.published": "Skin do perfil atualizada. Reinicie o Minecraft e entre novamente no servidor.",
+  "pirateskin.status.reset": "O PirateSkin agora usa seu nome de usuário.",
+  "pirateskin.status.applied": "A skin de %s foi aplicada.",
+  "pirateskin.error.busy": "Aguarde a conclusão da alteração de skin em andamento.",
+  "pirateskin.error.sign_in": "Entre na sua conta do Minecraft Java no inicializador e reinicie o jogo.",
+  "pirateskin.error.invalid_name": "O nome de usuário pode ter até 16 letras (A–Z), números ou sublinhados.",
+  "pirateskin.error.reset": "Não foi possível redefinir a seleção de skin.",
+  "pirateskin.error.texture_load": "O Minecraft não conseguiu carregar a textura da skin.",
+  "pirateskin.error.save": "Não foi possível salvar o nome de usuário para a próxima sessão.",
+  "pirateskin.error.request": "Não foi possível concluir a solicitação ao Minecraft.",
+  "pirateskin.error.download_http": "O Minecraft não retornou o arquivo da skin (HTTP %s).",
+  "pirateskin.error.upload_http": "O Minecraft rejeitou o envio da skin (HTTP %s).",
+  "pirateskin.error.profile_not_found": "Nenhum perfil do Minecraft foi encontrado com esse nome.",
+  "pirateskin.error.service_http": "O serviço do Minecraft retornou o código HTTP %s.",
+  "pirateskin.error.texture_url": "O perfil retornou uma URL de skin desconhecida.",
+  "pirateskin.error.no_custom_skin": "Este perfil não tem uma skin personalizada."
+}
